@@ -20,7 +20,7 @@ def debug_match_creation():
         print("No clubs found")
         return
     
-    club_id = clubs[0]['id']
+    club_id = clubs[-1]['id']  # Use the latest club
     print(f"Using club: {club_id}")
     
     # Get club players
