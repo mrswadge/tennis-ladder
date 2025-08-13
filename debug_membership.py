@@ -41,7 +41,7 @@ def debug_membership_flow():
     
     response = requests.post(f"{api_url}/players", json=player_data)
     print(f"2. Player Creation: Status {response.status_code}")
-    if response.status_code == 201:
+    if response.status_code in [200, 201]:
         player = response.json()
         player_id = player['id']
         print(f"   Created player ID: {player_id}")
