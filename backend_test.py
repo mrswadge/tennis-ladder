@@ -284,7 +284,7 @@ class TennisLadderTester:
             "ladder_type": "mens",
             "challenger_id": players[4],  # Player 5 (position 5)
             "defender_id": players[0],    # Player 1 (position 1) - too far apart
-            "match_date": "2024-01-20",
+            "match_date": "2024-01-20T10:00:00",
             "set1": "6-4",
             "set2": "6-3"
         }
