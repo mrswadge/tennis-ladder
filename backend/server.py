@@ -525,12 +525,13 @@ async def get_club_matches(club_id: str, ladder_type: Optional[LadderType] = Non
     if ladder_type:
         filter_query["ladder_type"] = ladder_type.value
     
-    matches = await db.matches.find(filter_query).sort("match_date", -1).to_list(None)
+    # Exclude the MongoDB ObjectId field
+    matches = await db.matches.find(filter_query, {"_id": 0}).sort("match_date", -1).to_list(None)
     
     # Enrich with player names
     for match in matches:
-        challenger = await db.players.find_one({"id": match["challenger_id"]})
-        defender = await db.players.find_one({"id": match["defender_id"]})
+        challenger = await db.players.find_one({"id": match["challenger_id"]}, {"_id": 0})
+        defender = await db.players.find_one({"id": match["defender_id"]}, {"_id": 0})
         
         match["challenger_name"] = challenger["name"] if challenger else "Unknown"
         match["defender_name"] = defender["name"] if defender else "Unknown"
