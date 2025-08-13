@@ -379,7 +379,26 @@ async def get_club_membership_requests(club_id: str):
             "foreignField": "id",
             "as": "player_data"
         }},
-        {"$unwind": "$player_data"}
+        {"$unwind": "$player_data"},
+        {"$project": {
+            "_id": 0,  # Exclude MongoDB ObjectId
+            "id": 1,
+            "player_id": 1,
+            "club_id": 1,
+            "status": 1,
+            "seed": 1,
+            "active": 1,
+            "entry_date": 1,
+            "created_at": 1,
+            "player_data": {
+                "id": "$player_data.id",
+                "name": "$player_data.name",
+                "email": "$player_data.email",
+                "mobile": "$player_data.mobile",
+                "gender": "$player_data.gender",
+                "created_at": "$player_data.created_at"
+            }
+        }}
     ]
     
     requests = await db.memberships.aggregate(pipeline).to_list(None)
