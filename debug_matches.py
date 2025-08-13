@@ -43,7 +43,7 @@ def debug_match_creation():
                 "ladder_type": "mens",
                 "challenger_id": player2_id,  # Player 2 challenges Player 1
                 "defender_id": player1_id,
-                "match_date": "2024-01-15",
+                "match_date": "2024-01-15T10:00:00",  # Use datetime format
                 "set1": "6-4",
                 "set2": "6-3",
                 "set3": ""
