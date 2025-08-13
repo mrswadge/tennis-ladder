@@ -170,6 +170,25 @@ async def get_club_players_by_gender(club_id: str, gender: Gender = None):
     if gender:
         pipeline.append({"$match": {"player_data.gender": gender.value}})
     
+    # Add projection to exclude ObjectId
+    pipeline.append({
+        "$project": {
+            "_id": 0,
+            "player_id": 1,
+            "seed": 1,
+            "entry_date": 1,
+            "active": 1,
+            "player_data": {
+                "id": "$player_data.id",
+                "name": "$player_data.name",
+                "email": "$player_data.email",
+                "mobile": "$player_data.mobile",
+                "gender": "$player_data.gender",
+                "created_at": "$player_data.created_at"
+            }
+        }
+    })
+    
     memberships = await db.memberships.aggregate(pipeline).to_list(None)
     
     return [{
