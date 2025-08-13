@@ -169,7 +169,7 @@ class TennisLadderTester:
                 "ladder_type": "mens",
                 "challenger_id": players[2],  # Player 3 challenges Player 1
                 "defender_id": players[0],
-                "match_date": "2024-01-15",
+                "match_date": "2024-01-15T10:00:00",
                 "set1": "6-4",
                 "set2": "6-3",
                 "set3": ""
@@ -179,7 +179,7 @@ class TennisLadderTester:
                 "ladder_type": "mens", 
                 "challenger_id": players[4],  # Player 5 challenges Player 2
                 "defender_id": players[1],
-                "match_date": "2024-01-16",
+                "match_date": "2024-01-16T10:00:00",
                 "set1": "4-6",
                 "set2": "6-4",
                 "set3": "6-2"
