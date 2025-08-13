@@ -23,7 +23,7 @@ def debug_membership_flow():
     
     response = requests.post(f"{api_url}/clubs", json=club_data)
     print(f"1. Club Creation: Status {response.status_code}")
-    if response.status_code == 201:
+    if response.status_code in [200, 201]:
         club = response.json()
         club_id = club['id']
         print(f"   Created club ID: {club_id}")
