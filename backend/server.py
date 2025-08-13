@@ -97,7 +97,7 @@ class Match(BaseModel):
     ladder_type: LadderType
     challenger_id: str
     defender_id: str
-    match_date: date
+    match_date: datetime  # Changed from date to datetime
     set1: Optional[str] = None
     set2: Optional[str] = None
     set3: Optional[str] = None
@@ -110,7 +110,7 @@ class MatchCreate(BaseModel):
     ladder_type: LadderType
     challenger_id: str
     defender_id: str
-    match_date: date
+    match_date: datetime  # Changed from date to datetime
     set1: Optional[str] = None
     set2: Optional[str] = None
     set3: Optional[str] = None
